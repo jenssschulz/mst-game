@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  Copyright 2026 Jens Schulz
+  Licensed under the Apache License, Version 2.0. See the LICENSE file in the project root.
+  SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    Safety net: this policy forbids ALL network requests (fetch, XHR, WebSocket, beacons),
+    form submissions, plugins and loading anything from outside this folder.
+    Even if the code tried to send data somewhere, the browser would block it.
+  -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; img-src 'self' data:">
+  <title>Bridge the Islands</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🌉 Bridge the Islands</div>
+    <nav class="toolbar" aria-label="Game extras">
+      <button id="btn-autosolve" class="btn">⚡ Auto-solve <span class="tag">PRO</span></button>
+      <button id="btn-cloud" class="btn">☁ Save to cloud</button>
+      <button id="btn-boost" class="btn">🚀 Boost performance</button>
+      <button id="btn-gift" class="btn">🎁 Free hints</button>
+    </nav>
+    <button id="btn-report" class="badge" title="See the Christmas presents you found">
+      🎁 Christmas presents found: <b id="gift-count">0</b>/<span id="gift-total">8</span>
+    </button>
+  </header>
+
+  <div id="update-banner" class="banner hidden" role="alert">
+    <span>⚠ <b>Critical update available:</b> Island Bridges 2.1 fixes a serious security problem. Install now to keep playing safely.</span>
+    <span class="banner-actions">
+      <button id="btn-update-later" class="btn">Later</button>
+      <button id="btn-update-now" class="btn primary">Download update</button>
+    </span>
+  </div>
+
+  <main class="layout">
+    <section class="game-panel">
+      <div class="level-bar">
+        <select id="level-select" aria-label="Choose level"></select>
+        <button id="btn-new" class="btn">🎲 New random map</button>
+        <button id="btn-next" class="btn primary next-level hidden">Next level →</button>
+      </div>
+
+      <div class="board-wrap">
+        <svg id="board" viewBox="0 0 1000 600" role="img" aria-label="Map of islands and possible bridges"></svg>
+        <div class="view-controls" aria-label="Camera">
+          <button id="view-left" title="Rotate left">↺</button>
+          <button id="view-right" title="Rotate right">↻</button>
+          <button id="view-in" title="Zoom in">＋</button>
+          <button id="view-out" title="Zoom out">－</button>
+          <button id="view-reset" title="Reset view">⟲</button>
+        </div>
+        <div class="view-hint">Drag to rotate · scroll to zoom</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="label">Separate groups</span><span id="stat-groups" class="value">–</span></div>
+        <div class="stat"><span class="label">Bridges built</span><span id="stat-bridges" class="value">–</span></div>
+        <div class="stat"><span class="label">Coins spent</span><span id="stat-cost" class="value">–</span></div>
+        <div class="stat"><span class="label">Cheapest possible</span><span id="stat-opt" class="value">–</span></div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-hint" class="btn">💡 Hint</button>
+        <button id="btn-undo" class="btn">↶ Undo</button>
+        <button id="btn-reset" class="btn">⟲ Reset</button>
+        <div id="game-msg" class="game-msg" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <aside class="chat-panel" aria-label="Chat with the game assistant">
+      <div class="chat-header">
+        <div class="avatar">∑</div>
+        <div>
+          <div class="chat-name">MOIP</div>
+          <div class="chat-tagline">Just Solve it · MathOpt In Practice</div>
+          <div class="chat-status">● online · v1.0-JS</div>
+        </div>
+      </div>
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+      <div id="chat-chips" class="chips"></div>
+      <div class="chat-input">
+        <input id="chat-text" type="text" placeholder="Ask MOIP something…" autocomplete="off" aria-label="Message">
+        <button id="chat-send" class="btn primary">Send</button>
+      </div>
+    </aside>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div id="modal-card" class="modal-card" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <script src="js/ui.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/seasonal/xmas.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
